@@ -8,7 +8,7 @@ OvpnLink 是面向 HarmonyOS 平板与 PC / 二合一设备的 OpenVPN 客户端
 
 | 项目 | 当前工程配置 |
 | --- | --- |
-| 应用版本 | `1.0.0` |
+| 应用版本 | `1.0.1` |
 | 目标设备 | `tablet`、`2in1`；托盘和多窗口体验主要面向 PC / 二合一设备 |
 | 目标 / 最低兼容 SDK | HarmonyOS `6.1.1(24)` / API 24 |
 | 工程与 Hvigor 模型 | `6.1.1` |
@@ -69,7 +69,7 @@ entry/src/main/cpp/libs/arm64-v8a/libssl.a
 
 ### 3. 配置签名
 
-在 DevEco Studio 的签名设置中配置自己的证书和 Profile，并更新 [工程构建配置](<build-profile.json5>)中的签名引用。不要直接复用其他开发者的本机路径、签名私钥或签名密码。
+仓库不包含签名材料、密码或个人签名路径，默认构建配置不绑定签名。请按照 [SDK 构建手册](BUILD.md) 在仓库外准备自己的 Debug / Release 签名材料，通过环境变量指定目录；统一脚本完成编译、独立签名和验签。不要将本机签名引用或凭据提交到仓库。
 
 如需更换包名或制作并存安装包，不能只改 [应用配置](<AppScope/app.json5>)：还需检查 [VPN IPC](<entry/src/main/ets/common/VpnIpc.ets>)、[托盘保活](<entry/src/main/ets/tray/TrayKeepAlive.ets>)、[后台 Ability](<entry/src/main/ets/backgroundability/BackGroundAbility.ets>)中的包名及事件作用域，并同步修改调试命令。
 
@@ -104,7 +104,7 @@ entry/build/default/outputs/default/
 /data/storage/el2/base/haps/entry/files/config
 ```
 
-以应用实际显示的配置目录为准。普通系统文件管理器不一定能访问应用私有目录，日常使用建议走文件选择器。没有配置时，点击提示框的“确定”只收起主窗口，仍可从托盘导入配置。
+以应用实际显示的配置目录为准。普通系统文件管理器不一定能访问应用私有目录，日常使用建议走文件选择器。没有配置时，点击提示框的“确定”会收起提示和主窗口，仍可从托盘导入配置。从托盘唤醒主窗口时会重新扫描配置目录；若隐藏期间已加入配置文件，将显示配置界面，否则重新显示无配置提示。
 
 **URL / Access Server 导入注意事项：**
 
